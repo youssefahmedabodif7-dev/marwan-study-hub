@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "مركز دراسة مروان",
+  "short_name": "دراسة مروان",
+  "description": "تنظيم المذاكرة والدروس والامتحانات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ff",
+  "theme_color": "#7567d9",
+  "icons": [
+    {"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
