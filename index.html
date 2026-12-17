@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#7567d9"><meta name="description" content="مركز دراسة مروان لتنظيم المذاكرة والدروس والامتحانات"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<title>Marwan Study Hub</title>
+<style>
+:root{--bg:#f4f3ff;--panel:#fff;--text:#24233a;--muted:#77758e;--primary:#7567d9;--soft:#eeebff;--line:#e8e6f2;--good:#269b78;--shadow:0 12px 32px #29205c12}
+[data-theme="dark"]{--bg:#171625;--panel:#232137;--text:#f4f2ff;--muted:#b4b0ca;--primary:#a69aff;--soft:#34304f;--line:#393650;--good:#62c9a7;--shadow:0 12px 32px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
+header{padding:24px max(5%,calc((100% - 1180px)/2));background:linear-gradient(120deg,#6255c7,#9185ef);color:white;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{margin:0;font-size:27px}header p{margin:7px 0 0;color:#eeecff}.header-actions{display:flex;gap:8px;align-items:center}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--soft);color:var(--text)}button.primary{background:var(--primary);color:white}button.ghost{background:#ffffff24;color:white;border:1px solid #ffffff55}
+main{max-width:1180px;margin:24px auto;padding:0 18px 45px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.layout{grid-template-columns:1.25fr .75fr}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 15px}.section-title h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}.subject-grid{grid-template-columns:repeat(5,1fr)}.subject{padding:14px;border-radius:15px;background:var(--soft);min-height:105px}.subject .emoji{font-size:22px}.subject b{display:block;margin:7px 0}.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--primary);width:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--primary);width:17px;height:17px}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-name{flex:1}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:var(--soft);color:var(--primary)}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);outline:none}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.form-grid .full{grid-column:1/-1}.schedule{width:100%;border-collapse:collapse;font-size:13px}.schedule th,.schedule td{padding:10px 7px;border-bottom:1px solid var(--line);text-align:right}.schedule th{color:var(--muted);font-weight:normal}.schedule input{width:100%;min-width:95px;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg);color:var(--text)}.timer{text-align:center}.timer-display{font-size:48px;font-weight:bold;letter-spacing:2px;margin:12px 0}.timer-controls{display:flex;justify-content:center;gap:8px}.empty{color:var(--muted);text-align:center;padding:18px}.notice{padding:12px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:13px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){header h1{font-size:22px}.stats{gap:9px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.timer-display{font-size:40px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>🎓 Marwan Study Hub</h1><p>خطوة كل يوم… تقرّبك من هدفك ✨</p></div>
+ <div class="header-actions"><button class="ghost" id="installBtn" hidden>⬇️ تثبيت التطبيق</button><button class="ghost" id="themeBtn">🌙 تغيير المظهر</button><button class="ghost" onclick="window.print()">🖨️ طباعة</button></div>
+</header>
+<main>
+ <section class="grid stats">
+  <div class="card stat"><small>⏳ باقي على الامتحانات</small><strong id="countdown">30 يوم</strong><small>موعد مبدئي قابل للتعديل</small></div>
+  <div class="card stat"><small>✅ مهام خلصتها</small><strong id="doneCount">0</strong><small>من إجمالي مهامك</small></div>
+  <div class="card stat"><small>📚 موادك</small><strong>5 مواد</strong><small>كل مادة وليها خطتها</small></div>
+  <div class="card stat"><small>🔥 إنجاز اليوم</small><strong id="percent">0%</strong><small>من مهام اليوم</small></div>
+ </section>
+ <section class="card" style="margin-bottom:17px">
+  <div class="section-title"><h2>📚 المواد ومتابعة التقدم</h2><span class="muted">حدّث النسبة بنفسك</span></div>
+  <div class="grid subject-grid" id="subjects"></div>
+ </section>
+ <section class="grid layout">
+  <div class="grid">
+   <div class="card">
+    <div class="section-title"><h2>📝 مهام المذاكرة</h2><span class="muted">علّم على المهمة بعد ما تخلصها</span></div>
+    <div class="form-grid">
+     <input class="field" id="taskInput" placeholder="اكتب المهمة (مثال: حل تدريبات Algebra)">
+     <select class="field" id="taskSubject"><option>Math</option><option>Science</option><option>English</option><option>Studies</option><option>Arabic</option><option>عام</option></select>
+     <button class="primary full" id="addTask">+ إضافة مهمة</button>
+    </div>
+    <div id="tasks" style="margin-top:12px"></div>
+   </div>
+   <div class="card">
+    <div class="section-title"><h2>💻 مواعيد الدروس الأونلاين</h2><span class="muted">اكتب مواعيد مروان</span></div>
+    <div class="form-grid">
+     <select class="field" id="lessonDay"><option>السبت</option><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option></select>
+     <input class="field" id="lessonTime" placeholder="الوقت، مثال 6:00 مساءً">
+     <select class="field" id="lessonSubject"><option>Math</option><option>Science</option><option>English</option><option>Studies</option><option>Arabic</option></select>
+     <button class="primary" id="addLesson">إضافة درس</button>
+    </div>
+    <div id="lessons" style="margin-top:12px"></div>
+   </div>
+   <div class="card">
+    <div class="section-title"><h2>📅 جدول الأسبوع</h2><span class="muted">عدّله حسب يومك</span></div>
+    <div style="overflow-x:auto"><table class="schedule"><thead><tr><th>اليوم</th><th>وقت المذاكرة</th><th>خطة اليوم</th></tr></thead><tbody id="weekTable"></tbody></table></div>
+   </div>
+  </div>
+  <div class="grid">
+   <div class="card timer">
+    <h2 style="font-size:18px">⏱️ مؤقّت التركيز</h2><p class="muted">50 دقيقة مذاكرة ثم 10 دقائق راحة تلقائيًا</p>
+    <div class="pill" id="timerMode">📚 وقت المذاكرة</div>
+    <div class="timer-display" id="timer">50:00</div>
+    <div class="bar" style="height:9px;margin:0 0 16px"><span id="timerProgress" style="width:100%"></span></div>
+    <div class="timer-controls"><button class="primary" id="startTimer">ابدأ</button><button id="pauseTimer">إيقاف مؤقت</button><button id="resetTimer">إعادة</button></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button id="studyMode">📚 مذاكرة 50 دقيقة</button><button id="breakMode">☕ راحة 10 دقائق</button></div>
+    <p class="muted" id="timerMessage" aria-live="polite" style="margin-top:12px">اضغط «ابدأ» لبدء جلسة التركيز.</p>
+   </div>
+   <div class="card">
+    <div class="section-title"><h2>🗓️ موعد الامتحانات</h2></div>
+    <label class="muted" for="examDate">اختار أول يوم امتحان (الموعد الحالي تقديري)</label>
+    <input class="field" type="date" id="examDate" style="margin:9px 0">
+    <div class="notice">الموقع بيحسب العدّ التنازلي حسب التاريخ اللي تختاره. تقدر تغيّره في أي وقت.</div>
+   </div>
+   <div class="card">
+    <div class="section-title"><h2>💡 نصيحة مروان اليوم</h2></div>
+    <div class="notice" id="tip">ابدأ بأصعب مادة عليك، وقسّمها لأجزاء صغيرة. الاستمرار أهم من عدد الساعات.</div>
+    <button style="margin-top:10px" id="newTip">نصيحة تانية</button>
+   </div>
+  </div>
+ </section>
+ <footer>Marwan Study Hub · خطتك الدراسية في مكان واحد 💜</footer>
+</main>
+<script>
+const subjects=[["Math","➗"],["Science","🧪"],["English","🔤"],["Studies","🌍"],["Arabic","📖"]];
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem("mw_tasks")||"[]");
+let lessons=JSON.parse(localStorage.getItem("mw_lessons")||"[]");
+let progress=JSON.parse(localStorage.getItem("mw_progress")||"{}");
+let week=JSON.parse(localStorage.getItem("mw_week")||"{}");
+const days=["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+function save(){localStorage.setItem("mw_tasks",JSON.stringify(tasks));localStorage.setItem("mw_lessons",JSON.stringify(lessons));localStorage.setItem("mw_progress",JSON.stringify(progress));localStorage.setItem("mw_week",JSON.stringify(week))}
+function renderSubjects(){$("subjects").innerHTML=subjects.map(([s,e])=>`<div class="subject"><span class="emoji">${e}</span><b>${s}</b><div class="row"><input aria-label="نسبة تقدم ${s}" type="range" min="0" max="100" value="${progress[s]||0}" data-sub="${s}" style="width:100%;accent-color:var(--primary)"></div><div class="row" style="justify-content:space-between"><span class="muted">التقدم</span><strong>${progress[s]||0}%</strong></div><div class="bar"><span style="width:${progress[s]||0}%"></span></div></div>`).join("");document.querySelectorAll("[data-sub]").forEach(el=>el.oninput=()=>{progress[el.dataset.sub]=+el.value;save();renderSubjects()})}
+function renderTasks(){$("tasks").innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} data-task="${i}"><span class="task-name">${escapeHtml(t.name)}</span><span class="pill">${t.subject}</span><button data-del="${i}" title="حذف">✕</button></div>`).join(""):'<div class="empty">لسه مفيش مهام. أضف أول مهمة وابدأ 💪</div>';document.querySelectorAll("[data-task]").forEach(x=>x.onchange=()=>{tasks[+x.dataset.task].done=x.checked;save();renderTasks()});document.querySelectorAll("[data-del]").forEach(x=>x.onclick=()=>{tasks.splice(+x.dataset.del,1);save();renderTasks()});$("doneCount").textContent=tasks.filter(t=>t.done).length;$("percent").textContent=(tasks.length?Math.round(tasks.filter(t=>t.done).length/tasks.length*100):0)+"%"}
+function renderLessons(){$("lessons").innerHTML=lessons.length?lessons.map((l,i)=>`<div class="task"><span class="task-name"><b>${l.day}</b> · ${l.subject} — ${escapeHtml(l.time)}</span><button data-lesson="${i}">✕</button></div>`).join(""):'<div class="empty">مواعيد الدروس اللي هتضيفها هتظهر هنا.</div>';document.querySelectorAll("[data-lesson]").forEach(x=>x.onclick=()=>{lessons.splice(+x.dataset.lesson,1);save();renderLessons()})}
+function renderWeek(){$("weekTable").innerHTML=days.map(d=>`<tr><td>${d}</td><td><input data-week="time" data-day="${d}" placeholder="مثال: 4–6 م" value="${escapeAttr(week[d]?.time||"")}"></td><td><input data-week="plan" data-day="${d}" placeholder="مثال: Math + English" value="${escapeAttr(week[d]?.plan||"")}"></td></tr>`).join("");document.querySelectorAll("[data-week]").forEach(x=>x.onchange=()=>{week[x.dataset.day]=week[x.dataset.day]||{};week[x.dataset.day][x.dataset.week]=x.value;save()})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function escapeAttr(s){return escapeHtml(s)}
+$("addTask").onclick=()=>{let name=$("taskInput").value.trim();if(!name)return;tasks.push({name,subject:$("taskSubject").value,done:false});$("taskInput").value="";save();renderTasks()};
+$("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addTask").click()});
+$("addLesson").onclick=()=>{let time=$("lessonTime").value.trim();if(!time){$("lessonTime").focus();return}lessons.push({day:$("lessonDay").value,time,subject:$("lessonSubject").value});$("lessonTime").value="";save();renderLessons()};
+const defaultDate=new Date();defaultDate.setDate(defaultDate.getDate()+30);
+$("examDate").value=localStorage.getItem("mw_exam")||defaultDate.toISOString().slice(0,10);
+function updateCountdown(){let d=new Date($("examDate").value+"T23:59:59");let n=new Date();let daysLeft=Math.ceil((d-n)/86400000);$("countdown").textContent=daysLeft<0?"بدأت الامتحانات":daysLeft===0?"النهارده!":daysLeft+" يوم"}
+$("examDate").onchange=()=>{localStorage.setItem("mw_exam",$("examDate").value);updateCountdown()};updateCountdown();
+let timerMode="study",remaining=50*60,interval=null,lastTick=0;
+function showTimer(){
+  $("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+  const total=timerMode==="study"?50*60:10*60;
+  $("timerProgress").style.width=(remaining/total*100)+"%";
+  $("timerMode").textContent=timerMode==="study"?"📚 وقت المذاكرة":"☕ وقت الراحة";
+}
+function stopTimer(){if(interval){clearInterval(interval);interval=null}}
+function switchTimerMode(mode, message){
+  stopTimer();timerMode=mode;remaining=mode==="study"?50*60:10*60;
+  $("timerMessage").textContent=message;showTimer();
+}
+function playTimerSound(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    const ctx=new AudioCtx();
+    [0,0.35,0.7].forEach((delay)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.frequency.value=880;gain.gain.setValueAtTime(0.0001,ctx.currentTime+delay);
+      gain.gain.exponentialRampToValueAtTime(0.18,ctx.currentTime+delay+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+delay+0.22);
+      osc.start(ctx.currentTime+delay);osc.stop(ctx.currentTime+delay+0.24);
+    });
+    setTimeout(()=>ctx.close(),1400);
+  }catch(e){}
+}
+function finishTimer(){
+  if(timerMode==="study"){
+    switchTimerMode("break","👏 خلصت جلسة المذاكرة! بدأت الراحة لمدة 10 دقائق.");
+  }else{
+    switchTimerMode("study","☀️ انتهت الراحة! بدأت جلسة مذاكرة جديدة لمدة 50 دقيقة.");
+  }
+  playTimerSound();
+}
+function startTimer(){
+  if(interval)return;
+  $("timerMessage").textContent="المؤقّت شغّال… ركّز وابدأ 💪";
+  lastTick=Date.now();
+  interval=setInterval(()=>{
+    const now=Date.now(),elapsed=Math.floor((now-lastTick)/1000);
+    if(elapsed<1)return;
+    lastTick+=elapsed*1000;
+    remaining=Math.max(0,remaining-elapsed);
+    showTimer();
+    if(remaining===0)finishTimer();
+  },250);
+}
+$("startTimer").onclick=startTimer;
+$("pauseTimer").onclick=()=>{stopTimer();$("timerMessage").textContent="المؤقّت متوقف مؤقتًا. اضغط «ابدأ» للمتابعة."};
+$("resetTimer").onclick=()=>switchTimerMode("study","رجّعنا المؤقّت لـ50 دقيقة. اضغط «ابدأ» وقت ما تكون جاهز.");
+$("studyMode").onclick=()=>switchTimerMode("study","تم ضبط جلسة مذاكرة 50 دقيقة.");
+$("breakMode").onclick=()=>switchTimerMode("break","تم ضبط وقت راحة 10 دقائق.");
+showTimer();
+const tips=["ابدأ بأصعب مادة عليك، وقسّمها لأجزاء صغيرة. الاستمرار أهم من عدد الساعات.","بعد كل درس أونلاين، راجع أهم النقاط وحل عليها في نفس اليوم.","حل أسئلة من غير ما تبص في الكتاب، وبعدها راجع أخطاءك بهدوء.","خلّي الموبايل بعيد وقت المذاكرة وخد راحة قصيرة بين الجلسات.","راجع مادة قديمة كل يوم حتى ما تنساش اللي ذاكرته."];
+$("newTip").onclick=()=>{$("tip").textContent=tips[Math.floor(Math.random()*tips.length)]};
+$("themeBtn").onclick=()=>{let dark=document.body.dataset.theme!=="dark";document.body.dataset.theme=dark?"dark":"light";localStorage.setItem("mw_theme",dark?"dark":"light");$("themeBtn").textContent=dark?"☀️ الوضع الفاتح":"🌙 الوضع الداكن"};
+if(localStorage.getItem("mw_theme")==="dark"){$("themeBtn").click()}
+renderSubjects();renderTasks();renderLessons();renderWeek();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+let installPrompt = null;
+const installButton = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installButton.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+});
+</script>
+</body></html>
