@@ -1,0 +1,1 @@
+Marwan Study Hub\n\nA simple Arabic study planner PWA. Open the GitHub Pages URL in Chrome and choose Install app from the address bar or the button in the page.\n
